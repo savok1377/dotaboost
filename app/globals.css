@@ -155,9 +155,8 @@ a {
 }
 
 .landing-hero-copy {
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.055);
   border-radius: 1.1rem;
-  background: rgba(14, 13, 13, 0.92);
   padding: 1.5rem;
 }
 
@@ -928,4 +927,69 @@ a {
 /* Add top spacing above hero title */
 .landing-main-title {
   margin-top: 1.25rem;
+}
+
+/* Reviews marquee */
+.landing-reviews-marquee {
+  position: relative;
+  margin-top: 1.3rem;
+  overflow: hidden;
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 0, 0, 1) 8%,
+    rgba(0, 0, 0, 1) 92%,
+    transparent 100%
+  );
+}
+
+.landing-reviews-track {
+  display: flex;
+  align-items: stretch;
+  gap: 0.9rem;
+  width: max-content;
+  animation: reviews-marquee-scroll 62s linear infinite;
+}
+
+.landing-reviews-marquee:hover .landing-reviews-track {
+  animation-play-state: paused;
+}
+
+.landing-review-card-marquee {
+  flex: 0 0 auto;
+  width: min(21rem, 84vw);
+  min-height: 12.5rem;
+}
+
+@keyframes reviews-marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 980px) {
+  .landing-reviews-track {
+    animation-duration: 74s;
+  }
+
+  .landing-review-card-marquee {
+    width: min(18rem, 86vw);
+    min-height: 11.8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-reviews-track {
+    animation: none;
+    transform: none;
+  }
+}
+
+/* Marquee breathing space to avoid bottom clipping */
+.landing-reviews-marquee {
+  padding-bottom: 0.45rem;
 }

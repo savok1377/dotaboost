@@ -79,7 +79,49 @@ const reviews: ReviewCard[] = [
     rank: "4.8/5",
     text: "Поддержка отвечала быстро, заказ сделали даже раньше обещанного срока.",
   },
+  {
+    name: "Илья, Divine 4",
+    rank: "5.0/5",
+    text: "Понравился темп и прозрачные отчеты по прогрессу после каждой сессии.",
+  },
+  {
+    name: "Никита, Legend 5",
+    rank: "4.9/5",
+    text: "Сначала сомневался, но все прошло спокойно и без лишних вопросов.",
+  },
+  {
+    name: "Марк, Ancient 2",
+    rank: "4.8/5",
+    text: "Хорошая коммуникация, бустер всегда был на связи в оговоренное время.",
+  },
+  {
+    name: "Кирилл, Immortal",
+    rank: "5.0/5",
+    text: "Дуо-буст помог не только поднять рейтинг, но и подтянуть макро-игру.",
+  },
+  {
+    name: "Влад, Divine 1",
+    rank: "4.9/5",
+    text: "Все условия соблюдены, результат получил в согласованные сроки.",
+  },
+  {
+    name: "Роман, Ancient 4",
+    rank: "5.0/5",
+    text: "Адекватные цены и сильные игроки в анкетах, выбрал быстро.",
+  },
+  {
+    name: "Егор, Legend 4",
+    rank: "4.8/5",
+    text: "Поддержка подробно объяснила процесс, поэтому стартовал без стресса.",
+  },
+  {
+    name: "Денис, Divine 3",
+    rank: "5.0/5",
+    text: "Качественный сервис: от первого контакта до финального результата.",
+  },
 ];
+
+const marqueeReviews: ReviewCard[] = [...reviews, ...reviews];
 
 const stats = [
   {
@@ -339,20 +381,25 @@ export default async function Home() {
             платформу.
           </p>
 
-          <div className="landing-reviews-grid">
-            {reviews.map((review, index) => (
-              <article
-                key={review.name}
-                className="landing-review-card reveal parallax-card"
-                style={{ animationDelay: `${220 + index * 90}ms` }}
-              >
-                <div className="landing-review-head">
-                  <p>{review.name}</p>
-                  <span>{review.rank}</span>
-                </div>
-                <p>{review.text}</p>
-              </article>
-            ))}
+          <div
+            className="landing-reviews-marquee reveal"
+            style={{ animationDelay: "220ms" }}
+          >
+            <div className="landing-reviews-track">
+              {marqueeReviews.map((review, index) => (
+                <article
+                  key={review.name + "-" + index}
+                  className="landing-review-card landing-review-card-marquee"
+                  aria-hidden={index >= reviews.length}
+                >
+                  <div className="landing-review-head">
+                    <p>{review.name}</p>
+                    <span>{review.rank}</span>
+                  </div>
+                  <p>{review.text}</p>
+                </article>
+              ))}
+            </div>
           </div>
         </div>
       </section>
