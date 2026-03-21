@@ -144,6 +144,7 @@ export default async function Home() {
 
   return (
     <main className="landing-root">
+      <div className="landing-cursor-glow" aria-hidden="true" />
       <section id="home" className="landing-hero-zone">
         <div className="landing-container">
           <header
@@ -170,7 +171,7 @@ export default async function Home() {
               className="landing-hero-copy reveal"
               style={{ animationDelay: "120ms" }}
             >
-              <p className="landing-kicker">Буст Dota 2</p>
+              <p className="landing-kicker w-fit">Буст Dota 2</p>
               <h1 className="landing-main-title">
                 Прокачай рейтинг
                 <br />

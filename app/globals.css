@@ -912,3 +912,20 @@ a {
     transition: none;
   }
 }
+
+/* Keep hero actions pinned to the bottom of hero copy block */
+.landing-hero-copy {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+.landing-hero-actions {
+  margin-top: auto;
+  padding-top: 1.25rem;
+}
+
+/* Add top spacing above hero title */
+.landing-main-title {
+  margin-top: 1.25rem;
+}

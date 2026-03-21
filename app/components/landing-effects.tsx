@@ -38,6 +38,45 @@ function bindParallax(el: HTMLElement): () => void {
   };
 }
 
+function bindCursorGlow(glow: HTMLElement): () => void {
+  let rafId = 0;
+  let cursorX = 0;
+  let cursorY = 0;
+
+  const paint = () => {
+    glow.style.transform = `translate3d(${cursorX}px, ${cursorY}px, 0)`;
+    rafId = 0;
+  };
+
+  const onMouseMove = (event: MouseEvent) => {
+    cursorX = event.clientX;
+    cursorY = event.clientY;
+    glow.classList.add("is-active");
+
+    if (!rafId) {
+      rafId = window.requestAnimationFrame(paint);
+    }
+  };
+
+  const onMouseOut = (event: MouseEvent) => {
+    if (!event.relatedTarget) {
+      glow.classList.remove("is-active");
+    }
+  };
+
+  window.addEventListener("mousemove", onMouseMove, { passive: true });
+  window.addEventListener("mouseout", onMouseOut);
+
+  return () => {
+    window.removeEventListener("mousemove", onMouseMove);
+    window.removeEventListener("mouseout", onMouseOut);
+
+    if (rafId) {
+      window.cancelAnimationFrame(rafId);
+    }
+  };
+}
+
 export function LandingEffects() {
   useEffect(() => {
     const reduceMotion = window.matchMedia(
@@ -49,6 +88,9 @@ export function LandingEffects() {
     );
     const parallaxElements = Array.from(
       document.querySelectorAll<HTMLElement>(".parallax-card"),
+    );
+    const cursorGlow = document.querySelector<HTMLElement>(
+      ".landing-cursor-glow",
     );
 
     let observer: IntersectionObserver | null = null;
@@ -75,9 +117,15 @@ export function LandingEffects() {
 
     revealElements.forEach((el) => observer?.observe(el));
 
-    const cleanups = hasFinePointer
-      ? parallaxElements.map((el) => bindParallax(el))
-      : [];
+    const cleanups: Array<() => void> = [];
+
+    if (hasFinePointer) {
+      cleanups.push(...parallaxElements.map((el) => bindParallax(el)));
+
+      if (cursorGlow) {
+        cleanups.push(bindCursorGlow(cursorGlow));
+      }
+    }
 
     return () => {
       observer?.disconnect();
